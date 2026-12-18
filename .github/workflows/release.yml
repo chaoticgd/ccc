@@ -12,11 +12,11 @@ jobs:
       matrix:
         sys:
           # TODO: Uppdate to ubuntu-latest when https://github.com/jirutka/setup-alpine/pull/35 is merged.
-          - { name: linux-glibc, os: ubuntu-latest,  shell: bash,                   osx_architectures: '' }
-          - { name: linux-musl,  os: ubuntu-24.04,   shell: 'alpine.sh --root {0}', osx_architectures: '' }
-          - { name: mac-arm64,   os: macos-latest,   shell: bash,                   osx_architectures: 'arm64' }
-          - { name: mac-x64,     os: macos-latest,   shell: bash,                   osx_architectures: 'x86_64' }
-          - { name: windows,     os: windows-latest, shell: pwsh,                   osx_architectures: '' }
+          - { name: linux-glibc, os: ubuntu-latest,  shell: bash }
+          - { name: linux-musl,  os: ubuntu-24.04,   shell: 'alpine.sh --root {0}' }
+          - { name: mac-arm64,   os: macos-latest,   shell: bash }
+          - { name: mac-x64,     os: macos-latest,   shell: bash }
+          - { name: windows,     os: windows-latest, shell: pwsh }
     defaults:
       run:
         shell: ${{ matrix.sys.shell }}
