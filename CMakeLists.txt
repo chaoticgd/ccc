@@ -136,6 +136,7 @@ if(ENABLE_FUZZ_TESTING)
 		add_executable(fuzztest src/fuzztest.cpp)
 		target_compile_options(fuzztest PUBLIC ${FIRST_PARTY_FLAGS} -fsanitize=fuzzer,address,signed-integer-overflow)
 		target_link_options(fuzztest PUBLIC -fsanitize=fuzzer,address,signed-integer-overflow)
+
 		target_link_libraries(fuzztest ccc ccc_platform ccc_versioninfo demanglegnu)
 	else()
 		message(FATAL_ERROR "The ENABLE_FUZZ_TESTING option only supports clang.")

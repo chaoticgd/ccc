@@ -9,104 +9,209 @@
 		{
 			"name": "base",
 			"hidden": true,
+			"cacheVariables": {
+				"CMAKE_EXPORT_COMPILE_COMMANDS": true
+			}
+		},
+		{
+			"name": "gcc",
+			"hidden": true,
+			"generator": "Ninja",
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "gcc",
+				"CMAKE_CXX_COMPILER": "g++"
+			},
+			"environment": {
+				"CCC_DEBUGGING_FLAGS": "-O0 -g3",
+				"CCC_OPTIMIZATION_FLAGS": "-O3 -g1",
+				"CCC_HARDENING_FLAGS": "-fhardened -Wformat -Wformat=2 -fstrict-flex-arrays=3 -fstack-clash-protection -fstack-protector-strong -fno-delete-null-pointer-checks -fno-strict-overflow -ftrivial-auto-var-init=zero",
+				"CCC_SANITIZER_FLAGS": "-fsanitize=address,undefined",
+				"CCC_FIRST_PARTY_FLAGS": "-Wconversion -Wimplicit-fallthrough -Wold-style-cast",
+				"CCC_MISCELLANEOUS_FLAGS": "-Wall -fdiagnostics-color=always"
+			}
+		},
+		{
+			"name": "clang",
+			"hidden": true,
 			"generator": "Ninja",
 			"cacheVariables": {
 				"CMAKE_C_COMPILER": "clang",
-				"CMAKE_CXX_COMPILER": "clang++",
-				"CMAKE_EXE_LINKER_FLAGS": "-Wl,-S",
-				"CMAKE_EXPORT_COMPILE_COMMANDS": true
+				"CMAKE_CXX_COMPILER": "clang++"
 			},
 			"environment": {
-				"CCC_DEBUGGING_FLAGS": "-O2 -g0",
+				"CCC_DEBUGGING_FLAGS": "-O0 -g3",
+				"CCC_OPTIMIZATION_FLAGS": "-O3 -g1",
+				"CCC_HARDENING_FLAGS": "-Wformat -Wformat=2 -D_GLIBCXX_ASSERTIONS -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST -fstrict-flex-arrays=3 -fstack-protector-strong -fno-delete-null-pointer-checks -fno-strict-overflow -ftrivial-auto-var-init=zero",
+				"CCC_SANITIZER_FLAGS": "-fsanitize=fuzzer-no-link,address,undefined",
 				"CCC_FIRST_PARTY_FLAGS": "-Wconversion -Wimplicit-fallthrough -Wold-style-cast",
-				"CCC_FORTIFY_FLAGS": "-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3",
+				"CCC_MISCELLANEOUS_FLAGS": "-Wall -fdiagnostics-color=always -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3"
+			}
+		},
+		{
+			"name": "msvc",
+			"hidden": true,
+			"generator": "Visual Studio 18 2026",
+			"environment": {
+				"CCC_DEBUGGING_FLAGS": "/Od",
+				"CCC_OPTIMIZATION_FLAGS": "/O2",
 				"CCC_HARDENING_FLAGS": "",
-				"CCC_MISCELLANEOUS_FLAGS": "-Wall -fdiagnostics-color=always -D_CRT_SECURE_NO_WARNINGS",
-				"CCC_SANITIZER_FLAGS": ""
+				"CCC_SANITIZER_FLAGS": "",
+				"CCC_FIRST_PARTY_FLAGS": "",
+				"CCC_MISCELLANEOUS_FLAGS": "/D_CRT_SECURE_NO_WARNINGS"
 			}
 		},
 		{
-			"name": "enable-debugging",
-			"hidden": true,
-			"cacheVariables": {
-				"CMAKE_EXE_LINKER_FLAGS": ""
+			"name": "linux-release",
+			"inherits": ["gcc", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
 			},
-			"environment": {
-				"CCC_FORTIFY_FLAGS": "",
-				"CCC_DEBUGGING_FLAGS": "-O0 -ggdb"
-			}
-		},
-		{
-			"name": "enable-hardening",
-			"hidden": true,
-			"environment": {
-				"CCC_HARDENING_FLAGS": "-Wformat -Wformat=2 -D_GLIBCXX_ASSERTIONS -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST -fstrict-flex-arrays=3 -fstack-clash-protection -fstack-protector-strong -fno-delete-null-pointer-checks -fno-strict-overflow -ftrivial-auto-var-init=zero"
-			}
-		},
-		{
-			"name": "release",
-			"inherits": ["enable-hardening", "base"],
 			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Release",
-				"CMAKE_C_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"CMAKE_CXX_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
-			}
-		},
-		{
-			"name": "release-unhardened",
-			"inherits": ["base"],
-			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Release",
-				"CMAKE_C_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"CMAKE_CXX_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
-			}
-		},
-		{
-			"name": "debug",
-			"inherits": ["enable-debugging", "enable-hardening", "base"],
-			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Debug",
-				"CMAKE_C_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"CMAKE_CXX_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}",
-				"ENABLE_FUZZ_TESTING": false,
-				"BUILD_DEMANGLER_TOOLS": true
-			}
-		},
-		{
-			"name": "debug-unhardened",
-			"inherits": ["enable-debugging", "base"],
-			"cacheVariables": {
-				"CMAKE_BUILD_TYPE": "Debug",
-				"CMAKE_C_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"CMAKE_CXX_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}",
-				"ENABLE_FUZZ_TESTING": false,
-				"BUILD_DEMANGLER_TOOLS": true
-			}
-		},
-		{
-			"name": "debug-fuzzer",
-			"inherits": ["debug"],
-			"cacheVariables": {
-				"CMAKE_C_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"CMAKE_CXX_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}",
-				"ENABLE_FUZZ_TESTING": true
-			}
-		},
-		{
-			"name": "debug-sanitize",
-			"inherits": ["debug-fuzzer"],
-			"cacheVariables": {
-				"CMAKE_C_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
-				"CMAKE_CXX_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_FORTIFY_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}",
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
 			},
 			"environment": {
-				"CCC_SANITIZER_FLAGS": "-fsanitize=address,undefined"
+				"CCC_FLAGS": "$env{CCC_OPTIMIZATION_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+			}
+		},
+		{
+			"name": "linux-release-unhardened",
+			"inherits": ["gcc", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
+			},
+			"cacheVariables": {
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+			},
+			"environment": {
+				"CCC_FLAGS": "$env{CCC_OPTIMIZATION_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+			}
+		},
+		{
+			"name": "linux-debug",
+			"inherits": ["gcc", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
+			},
+			"cacheVariables": {
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+			},
+			"environment": {
+				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+			}
+		},
+		{
+			"name": "linux-fuzzer",
+			"inherits": ["clang", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
+			},
+			"cacheVariables": {
+				"ENABLE_FUZZ_TESTING": true,
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+			},
+			"environment": {
+				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}"
+			}
+		},
+		{
+			"name": "macos-release",
+			"inherits": ["clang", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			},
+			"cacheVariables": {
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+			},
+			"environment": {
+				"CCC_FLAGS": "$env{CCC_OPTIMIZATION_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+			}
+		},
+		{
+			"name": "macos-release-unhardened",
+			"inherits": ["clang", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			},
+			"cacheVariables": {
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+			},
+			"environment": {
+				"CCC_FLAGS": "$env{CCC_OPTIMIZATION_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+			}
+		},
+		{
+			"name": "macos-debug",
+			"inherits": ["clang", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			},
+			"cacheVariables": {
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+			},
+			"environment": {
+				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+			}
+		},
+		{
+			"name": "windows-release",
+			"inherits": ["msvc", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"cacheVariables": {
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+			},
+			"environment": {
+				"CCC_FLAGS": "$env{CCC_OPTIMIZATION_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+			}
+		},
+		{
+			"name": "windows-debug",
+			"inherits": ["msvc", "base"],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"cacheVariables": {
+				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
+				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+			},
+			"environment": {
+				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
 			}
 		}
 	]
