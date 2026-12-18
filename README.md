@@ -40,8 +40,10 @@ Use of a code formatter such as `clang-format` or `astyle` on the output is reco
 
 ## Building
 
-	cmake -B bin/ --preset release
+	cmake -B bin/ --preset <preset>
 	cmake --build bin/ --parallel
+
+where `<preset>` is one of the options listed by `cmake --list-presets`.
 
 ## Documentation
 
