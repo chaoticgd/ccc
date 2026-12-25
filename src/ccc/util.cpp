@@ -28,6 +28,7 @@ Error format_error(const char* source_file, s32 source_line, const char* format,
 	char message[4096];
 	if (vsnprintf(message, sizeof(message), format, args) < 0) {
 		strncpy(message, format, sizeof(message));
+		message[sizeof(message) - 1] = '\0';
 	}
 
 	Error error;
