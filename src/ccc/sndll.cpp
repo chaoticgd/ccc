@@ -94,7 +94,7 @@ static Result<SNDLLFile> parse_sndll_common(
 	sndll.symbols.reserve(common.symbol_count);
 
 	for (u32 i = 0; i < common.symbol_count; i++) {
-		u32 symbol_offset = common.symbols - address.get_or_zero() + i * sizeof(SNDLLSymbolHeader);
+		u32 symbol_offset = common.symbols - address.get_or_zero() + i * static_cast<u32>(sizeof(SNDLLSymbolHeader));
 		const SNDLLSymbolHeader* symbol_header = get_unaligned<SNDLLSymbolHeader>(image, symbol_offset);
 		CCC_CHECK(symbol_header, "SNDLL symbol out of range.");
 
