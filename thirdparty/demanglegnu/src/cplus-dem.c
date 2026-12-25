@@ -2438,7 +2438,8 @@ demangle_arm_hp_template (struct work_stuff *work, const char **mangled,
      template args */
   if (HP_DEMANGLING && ((*mangled)[n] == 'X'))
     {
-      char *start_spec_args = NULL;
+      /* CCC: Add const. */
+      const char *start_spec_args = NULL;
       int hold_options;
 
       /* First check for and omit template specialization pseudo-arguments,

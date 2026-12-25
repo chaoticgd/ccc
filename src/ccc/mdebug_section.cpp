@@ -128,7 +128,7 @@ Result<File> SymbolTableReader::parse_file(u32 index) const
 
 	File file;
 
-	u32 fd_offset = m_hdrr->file_descriptors_offset + index * sizeof(FileDescriptor);
+	u32 fd_offset = m_hdrr->file_descriptors_offset + index * static_cast<u32>(sizeof(FileDescriptor));
 	const FileDescriptor* fd_header = get_unaligned<FileDescriptor>(m_elf, fd_offset + m_fudge_offset);
 	CCC_CHECK(fd_header != nullptr, "MIPS debug file descriptor out of bounds.");
 	CCC_CHECK(fd_header->f_big_endian() == 0, "Not little endian or bad file descriptor table.");
@@ -155,7 +155,7 @@ Result<File> SymbolTableReader::parse_file(u32 index) const
 
 		bool string_offset_equal = symbol_header->iss == fd_header->file_path_string_offset;
 		if (file.working_dir.empty() && string_offset_equal && sym->is_stabs() && sym->code() == N_SO
-			&& file.symbols.size() > 2) {
+		    && file.symbols.size() > 2) {
 			const Symbol& working_dir = file.symbols.back();
 			if (working_dir.is_stabs() && working_dir.code() == N_SO) {
 				file.working_dir = working_dir.string;
@@ -167,7 +167,7 @@ Result<File> SymbolTableReader::parse_file(u32 index) const
 
 	// Parse procedure descriptors.
 	for (u16 i = 0; i < fd_header->procedure_descriptor_count; i++) {
-		u32 rel_procedure_offset = (fd_header->ipd_first + i) * sizeof(ProcedureDescriptor);
+		u32 rel_procedure_offset = (fd_header->ipd_first + i) * static_cast<u32>(sizeof(ProcedureDescriptor));
 		u32 procedure_offset = m_hdrr->procedure_descriptors_offset + rel_procedure_offset + m_fudge_offset;
 		const ProcedureDescriptor* procedure_descriptor = get_unaligned<ProcedureDescriptor>(m_elf, procedure_offset);
 		CCC_CHECK(procedure_descriptor != nullptr, "Procedure descriptor out of bounds.");
@@ -187,7 +187,7 @@ Result<std::vector<Symbol>> SymbolTableReader::parse_external_symbols() const
 
 	std::vector<Symbol> external_symbols;
 	for (u32 i = 0; i < m_hdrr->external_symbols_count; i++) {
-		u32 sym_offset = m_hdrr->external_symbols_offset + i * sizeof(ExternalSymbolHeader);
+		u32 sym_offset = m_hdrr->external_symbols_offset + i * static_cast<u32>(sizeof(ExternalSymbolHeader));
 		const ExternalSymbolHeader* external_header = get_unaligned<ExternalSymbolHeader>(
 			m_elf, sym_offset + m_fudge_offset);
 		CCC_CHECK(external_header != nullptr, "External header out of bounds.");
@@ -369,7 +369,7 @@ static Result<u32> get_corruption_fixing_fudge_offset(u32 section_offset, const 
 	CCC_CHECK(right_after_header < UINT32_MAX, "Invalid symbolic header.");
 
 	// Figure out how much we need to adjust all the file offsets by.
-	u32 fudge_offset = section_offset - (right_after_header - sizeof(SymbolicHeader));
+	u32 fudge_offset = section_offset - (right_after_header - static_cast<u32>(sizeof(SymbolicHeader)));
 	if (fudge_offset != 0) {
 		CCC_WARN("The .mdebug section was moved without updating its contents. Adjusting file offsets by %d bytes.",
 			fudge_offset);
