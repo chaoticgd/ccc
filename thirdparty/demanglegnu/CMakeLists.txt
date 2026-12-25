@@ -1,5 +1,4 @@
 add_library(demanglegnu STATIC
-	src/alloca.c
 	src/cp-demangle.c
 	src/cplus-dem.c
 	src/d-demangle.c
