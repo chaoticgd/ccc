@@ -46,23 +46,23 @@ jobs:
 
     - name: Configure CMake (Linux glibc)
       if: ${{ matrix.sys.name == 'linux-glibc' }}
-      run: cmake -B ${{github.workspace}}/build --preset linux-release -DZIP_RELEASE=1
+      run: cmake -B ${{github.workspace}}/build --preset linux-release
 
     - name: Configure CMake (Linux musl)
       if: ${{ matrix.sys.name == 'linux-musl' }}
-      run: cmake -B ${{github.workspace}}/build --preset linux-release -DZIP_RELEASE=1 -DUSE_MUSL_LIBC=1
+      run: cmake -B ${{github.workspace}}/build --preset linux-release -DUSE_MUSL_LIBC=1
 
     - name: Configure CMake (macOS arm64)
       if: ${{ matrix.sys.name == 'mac-arm64' }}
-      run: cmake -B ${{github.workspace}}/build --preset macos-release -DZIP_RELEASE=1 -DCMAKE_OSX_ARCHITECTURES=arm64
+      run: cmake -B ${{github.workspace}}/build --preset macos-release -DCMAKE_OSX_ARCHITECTURES=arm64
 
     - name: Configure CMake (macOS x64)
       if: ${{ matrix.sys.name == 'mac-x64' }}
-      run: cmake -B ${{github.workspace}}/build --preset macos-release -DZIP_RELEASE=1 -DCMAKE_OSX_ARCHITECTURES=x86_64
+      run: cmake -B ${{github.workspace}}/build --preset macos-release -DCMAKE_OSX_ARCHITECTURES=x86_64
 
     - name: Configure CMake (Windows)
       if: ${{ matrix.sys.name == 'windows' }}
-      run: cmake -B ${{github.workspace}}/build --preset windows-release -DZIP_RELEASE=1
+      run: cmake -B ${{github.workspace}}/build --preset windows-release
 
     - name: Build
       run: cmake --build ${{github.workspace}}/build --config Release
@@ -70,6 +70,14 @@ jobs:
     - name: Test
       working-directory: ${{github.workspace}}/build
       run: ctest -C Release --output-on-failure
+
+    - name: Install
+      working-directory: ${{github.workspace}}/build
+      run: cmake --install . --prefix ${{github.workspace}}/install --strip
+
+    - name: Zip
+      working-directory: ${{github.workspace}}/build
+      run: cpack -G ZIP
 
     - name: Release
       uses: ncipollo/release-action@1b9acf6ded5a3b65414f069bb0c2c847ac83a145

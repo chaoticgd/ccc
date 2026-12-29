@@ -1,3 +1,9 @@
+set(GIT_COMMIT "")
+set(GIT_TAG "")
+set(GIT_VERSION_MAJOR "")
+set(GIT_VERSION_MINOR "")
+set(GIT_VERSION_PATCH "")
+
 find_package(Git QUIET)
 if(GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
 	message(STATUS "Found git")
@@ -11,9 +17,18 @@ if(GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
 		OUTPUT_VARIABLE GIT_TAG
 		OUTPUT_STRIP_TRAILING_WHITESPACE
 	)
+
+	if(GIT_TAG)
+		string(REGEX MATCH "^v([0-9]*).([0-9]*).([0-9]*)" GIT_VERSION ${GIT_TAG})
+
+		if(CMAKE_MATCH_COUNT EQUAL "3")
+			set(GIT_VERSION_MAJOR ${CMAKE_MATCH_1})
+			set(GIT_VERSION_MINOR ${CMAKE_MATCH_2})
+			set(GIT_VERSION_PATCH ${CMAKE_MATCH_3})
+		endif()
+	endif()
 else()
 	message(WARNING "Cannot find git")
-	set(GIT_TAG "")
 endif()
 
 add_library(ccc_versioninfo STATIC
