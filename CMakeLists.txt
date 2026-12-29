@@ -158,11 +158,10 @@ add_subdirectory(thirdparty/googletest EXCLUDE_FROM_ALL)
 
 add_subdirectory(thirdparty/rapidjson EXCLUDE_FROM_ALL)
 
-# All the files to be included in a release.
-set(RELEASE_CONTENTS
-	$<TARGET_FILE:demangle>
-	$<TARGET_FILE:stdump>
-	$<TARGET_FILE:uncc>
+include(cmake/release_namer.cmake)
+
+install(TARGETS demangle stdump uncc DESTINATION .)
+install(FILES
 	"${CMAKE_SOURCE_DIR}/ghidra_scripts/CCCDecompileAllFunctions.java"
 	"${CMAKE_SOURCE_DIR}/README.md"
 	"${CMAKE_SOURCE_DIR}/License.txt"
@@ -171,5 +170,15 @@ set(RELEASE_CONTENTS
 	"${CMAKE_SOURCE_DIR}/thirdparty/demanglegnu/DemanglerLicenseLGPL.txt"
 	"${CMAKE_SOURCE_DIR}/thirdparty/googletest/GoogleTestLicense.txt"
 	"${CMAKE_SOURCE_DIR}/thirdparty/rapidjson/RapidJSONLicense.txt"
+	DESTINATION .
 )
-include(cmake/release_crafter.cmake)
+
+set(CPACK_PACKAGE_NAME "Chaos Compiler Collection")
+set(CPACK_PACKAGE_VENDOR "chaoticgd")
+set(CPACK_PACKAGE_DESCRIPTION "A library and set of command line tools for parsing debugging symbols from PS2 games.")
+set(CPACK_PACKAGE_VERSION_MAJOR ${GIT_VERSION_MAJOR})
+set(CPACK_PACKAGE_VERSION_MINOR ${GIT_VERSION_MINOR})
+set(CPACK_PACKAGE_VERSION_PATCH ${GIT_VERSION_PATCH})
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/chaoticgd/ccc")
+set(CPACK_PACKAGE_FILE_NAME ${RELEASE_NAME})
+include(CPack)
