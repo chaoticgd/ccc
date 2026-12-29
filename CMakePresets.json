@@ -68,6 +68,7 @@
 				"rhs": "Linux"
 			},
 			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
@@ -85,6 +86,7 @@
 				"rhs": "Linux"
 			},
 			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
@@ -102,12 +104,13 @@
 				"rhs": "Linux"
 			},
 			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
 			},
 			"environment": {
-				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
 			}
 		},
 		{
@@ -119,13 +122,14 @@
 				"rhs": "Linux"
 			},
 			"cacheVariables": {
-				"ENABLE_FUZZ_TESTING": true,
+				"CMAKE_BUILD_TYPE": "Debug",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
-				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
+				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}",
+				"ENABLE_FUZZ_TESTING": true
 			},
 			"environment": {
-				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}"
+				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS} $env{CCC_SANITIZER_FLAGS}"
 			}
 		},
 		{
@@ -137,6 +141,7 @@
 				"rhs": "Darwin"
 			},
 			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
@@ -154,6 +159,7 @@
 				"rhs": "Darwin"
 			},
 			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
@@ -171,12 +177,13 @@
 				"rhs": "Darwin"
 			},
 			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
 			},
 			"environment": {
-				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
 			}
 		},
 		{
@@ -188,6 +195,7 @@
 				"rhs": "Windows"
 			},
 			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
@@ -205,12 +213,13 @@
 				"rhs": "Windows"
 			},
 			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
 				"CMAKE_C_FLAGS": "$env{CCC_FLAGS}",
 				"CMAKE_CXX_FLAGS": "$env{CCC_FLAGS}",
 				"FIRST_PARTY_FLAGS": "$env{CCC_FIRST_PARTY_FLAGS}"
 			},
 			"environment": {
-				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_HARDENING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
+				"CCC_FLAGS": "$env{CCC_DEBUGGING_FLAGS} $env{CCC_MISCELLANEOUS_FLAGS}"
 			}
 		}
 	]
