@@ -41,7 +41,7 @@ jobs:
           ninja-is-really-ninja
 
     - name: Git Safe Directory
-      if: ${{ matrix.sys.os == 'ubuntu-latest' }}
+      if: ${{ matrix.sys.os == 'ubuntu-latest' || matrix.sys.os == 'ubuntu-24.04' }}
       run: git config --global --add safe.directory ${{github.workspace}}
 
     - name: Configure CMake (Linux glibc)
