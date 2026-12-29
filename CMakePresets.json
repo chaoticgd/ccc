@@ -50,7 +50,6 @@
 		{
 			"name": "msvc",
 			"hidden": true,
-			"generator": "Visual Studio 18 2026",
 			"environment": {
 				"CCC_DEBUGGING_FLAGS": "/Od",
 				"CCC_OPTIMIZATION_FLAGS": "/O2",
